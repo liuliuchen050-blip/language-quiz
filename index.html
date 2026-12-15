@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>德语形容词词尾专项练习</title>
+
+    <style>
+        :root {
+            --primary: #315d9c;
+            --primary-light: #edf3fc;
+            --background: #f4f6fa;
+            --white: #ffffff;
+            --text: #243247;
+            --muted: #657184;
+            --border: #dce2ea;
+            --correct: #267348;
+            --correct-light: #edf8f0;
+            --wrong: #b33b3b;
+            --wrong-light: #fff1f1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            background: var(--background);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont,
+                "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            direction: ltr;
+            text-align: left;
+        }
+
+        [lang="de"] {
+            font-family: Arial, sans-serif;
+        }
+
+        [lang="ar"] {
+            direction: rtl;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .header {
+            padding: 26px 22px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            margin: 0 0 8px;
+            opacity: 0.9;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 25px;
+            line-height: 1.4;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .objective p,
+        .instructions p {
+            margin: 6px 0;
+        }
+
+        .small {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .progress-panel {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 12px 16px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        progress {
+            display: block;
+            width: 100%;
+            height: 10px;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            appearance: none;
+        }
+
+        progress::-webkit-progress-bar {
+            background: #e6ebf2;
+            border-radius: 10px;
+        }
+
+        progress::-webkit-progress-value {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        progress::-moz-progress-bar {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .question {
+            min-width: 0;
+            padding: 18px;
+            margin: 0 0 18px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--white);
+            scroll-margin-top: 100px;
+        }
+
+        .question legend {
+            padding: 0 8px;
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .question:focus {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        .question-type {
+            display: inline-block;
+            background: #eef1f5;
+            color: #536174;
+            border-radius: 5px;
+            padding: 2px 9px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .context {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0 0 10px;
+        }
+
+        .sentence {
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.7;
+            margin: 0 0 16px;
+            padding: 12px;
+            background: #f6f8fb;
+            border-radius: 8px;
+            overflow-wrap: break-word;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 54px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option input {
+            flex-shrink: 0;
+            width: 19px;
+            height: 19px;
+            margin: 0;
+            accent-color: var(--primary);
+        }
+
+        .option-letter {
+            color: var(--muted);
+            font-weight: bold;
+        }
+
+        .option-value {
+            font-size: 18px;
+            flex: 1;
+        }
+
+        .option-status {
+            max-width: 45%;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .option.correct {
+            border-color: var(--correct);
+            background: var(--correct-light);
+            color: var(--correct);
+        }
+
+        .option.incorrect {
+            border-color: var(--wrong);
+            background: var(--wrong-light);
+            color: var(--wrong);
+        }
+
+        .option.locked {
+            cursor: default;
+        }
+
+        .option:focus-within {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .question.unanswered {
+            border: 2px solid var(--wrong);
+        }
+
+        .missing-note {
+            margin: 12px 0 0;
+            color: var(--wrong);
+            font-size: 14px;
+        }
+
+        .explanation {
+            margin-top: 18px;
+            padding: 16px;
+            background: #f5f7fa;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .explanation h3 {
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .explanation p {
+            margin: 8px 0;
+        }
+
+        .explanation ol {
+            padding-left: 22px;
+            margin: 8px 0 0;
+        }
+
+        .explanation li {
+            margin-bottom: 8px;
+        }
+
+        .answer-sentence {
+            background: var(--white);
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .correct-text {
+            color: var(--correct);
+            font-weight: bold;
+        }
+
+        .wrong-text {
+            color: var(--wrong);
+            font-weight: bold;
+        }
+
+        .error-message {
+            background: var(--wrong-light);
+            border: 1px solid #e6b8b8;
+            border-radius: 8px;
+            color: var(--wrong);
+            padding: 12px 16px;
+            margin-bottom: 16px;
+        }
+
+        .result {
+            text-align: center;
+            padding: 24px 18px;
+        }
+
+        .score {
+            font-size: 44px;
+            font-weight: bold;
+            color: var(--primary);
+            line-height: 1.3;
+            margin: 10px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .result-message {
+            margin: 8px 0;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        button {
+            width: 100%;
+            min-height: 50px;
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            padding: 12px 18px;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .primary-button {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .secondary-button {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        button:active {
+            opacity: 0.8;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #91b5e8;
+            outline-offset: 3px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 10px 0 24px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 22px 18px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            .question {
+                padding: 14px;
+            }
+
+            .sentence {
+                font-size: 18px;
+            }
+
+            .option {
+                padding: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<main class="container">
+
+    <header class="header">
+        <p class="eyebrow">DEUTSCH · A1–A2 · GRAMMATIK</p>
+        <h1>德语形容词词尾专项练习</h1>
+        <p class="subtitle" lang="de">
+            Adjektivdeklination
+        </p>
+        <p class="subtitle" lang="de">
+            Mit unbestimmtem Artikel und ohne Artikel
+        </p>
+    </header>
+
+    <section class="panel objective">
+        <h2>学习目标 · Lernziel</h2>
+        <p>
+            完成本练习后，你能够根据句子语境，
+            判断名词的性、数和格，并正确填写不定冠词后
+            或无冠词情况下的形容词词尾。
+        </p>
+    </section>
+
+    <section class="panel instructions">
+        <h2>答题说明</h2>
+        <p>
+            阅读德语句子，从四个选项中选择正确的形容词词尾。
+            每题只有一个正确答案，每题计 1 分。
+        </p>
+        <p class="small">
+            第 1—2 题：知识理解；
+            第 3—4 题：情境辨析；
+            第 5 题：知识迁移。
+        </p>
+        <p class="small">
+            交卷前可以修改答案，交卷后可以查看得分及逐题解析。
+        </p>
+    </section>
+
+    <section class="panel progress-panel" aria-label="答题进度">
+        <div class="progress-info">
+            <strong id="roundLabel">完整练习</strong>
+            <span id="progressText" aria-live="polite">
+                已答 0 / 5 题
+            </span>
+        </div>
+
+        <progress
+            id="progressBar"
+            value="0"
+            max="5"
+            aria-label="已完成题目数量">
+        </progress>
+    </section>
+
+    <section
+        id="resultPanel"
+        class="panel result"
+        aria-labelledby="resultHeading"
+        hidden>
+
+        <h2 id="resultHeading" tabindex="-1">本轮练习结果</h2>
+        <div id="scoreText" class="score"></div>
+        <p id="scoreDetail" class="small"></p>
+        <p id="resultMessage" class="result-message"></p>
+    </section>
+
+    <form id="quizForm" novalidate>
+
+        <div
+            id="errorMessage"
+            class="error-message"
+            role="alert"
+            hidden>
+        </div>
+
+        <div id="questionList"></div>
+
+        <div id="submitActions" class="button-group">
+            <button
+                id="submitButton"
+                type="submit"
+                class="primary-button">
+                提交答案
+            </button>
+        </div>
+
+    </form>
+
+    <section id="resultActions" class="button-group" hidden>
+
+        <button
+            id="retryWrongButton"
+            type="button"
+            class="primary-button">
+            只练错题
+        </button>
+
+        <button
+            id="restartButton"
+            type="button"
+            class="secondary-button">
+            全部重做
+        </button>
+
+    </section>
+
+    <footer>
+        德语自主学习练习 · 无需登录 · 支持离线使用<br>
+        本页面不收集、不上传、不持久化保存个人信息。
+    </footer>
+
+    <noscript>
+        <p class="error-message">
+            请启用浏览器的 JavaScript 功能，以完成本练习。
+        </p>
+    </noscript>
+
+</main>
+
+<script>
+"use strict";
+
+/*
+ * 题目设计：
+ * 第1—2题：知识理解
+ * 第3—4题：日常情境辨析
+ * 第5题：新场景知识迁移
+ *
+ * correct 使用从0开始的数组索引：
+ * 0 = A，1 = B，2 = C，3 = D
+ *
+ * 标准答案：B、D、A、C、B
+ */
+
+const questions = [
+    {
+        type: "知识理解",
+        context: "选择不定冠词后的正确形容词词尾。",
+        sentence: "Ein klein___ Hund spielt im Garten.",
+        options: ["-e", "-er", "-en", "-es"],
+        correct: 1,
+        completed: "Ein kleiner Hund spielt im Garten.",
+        translation: "一只小狗在花园里玩耍。",
+        reason:
+            "Hund 是阳性名词（der Hund）。" +
+            "Ein kleiner Hund 在句中作主语，因此使用第一格（Nominativ）。" +
+            "阳性第一格的不定冠词 ein 没有显性的性、格词尾，" +
+            "所以形容词使用 -er。",
+        rule:
+            "阳性名词 + 第一格 + 不定冠词：ein + Adjektiv-er + Nomen",
+        explanations: [
+            "-e 可用于不定冠词后的阴性第一格或第四格，但 Hund 是阳性名词。",
+            "-er 是阳性第一格不定冠词后的正确形容词词尾。",
+            "-en 可用于阳性第四格等形式，但本句中的 Hund 作主语，使用第一格。",
+            "-es 可用于不定冠词后的中性第一格或第四格，但 Hund 不是中性名词。"
+        ]
+    },
+    {
+        type: "知识理解",
+        context: "选择无冠词情况下的正确形容词词尾。",
+        sentence: "Frisch___ Brot schmeckt gut.",
+        options: ["-en", "-em", "-e", "-es"],
+        correct: 3,
+        completed: "Frisches Brot schmeckt gut.",
+        translation: "新鲜的面包很好吃。",
+        reason:
+            "Brot 是中性名词（das Brot）。" +
+            "Frisches Brot 在句中作主语，使用第一格（Nominativ）。" +
+            "由于名词前没有冠词，形容词需要通过强变化词尾 -es " +
+            "体现中性第一格的语法特征。",
+        rule:
+            "中性名词 + 第一格 + 无冠词：Adjektiv-es + Nomen",
+        explanations: [
+            "-en 不是无冠词情况下中性第一格的形容词词尾。",
+            "-em 用于无冠词情况下阳性或中性第三格，而本句使用第一格。",
+            "-e 可用于无冠词情况下的阴性第一格或复数第一格，但 Brot 在本句中为中性单数。",
+            "-es 是无冠词情况下中性第一格的正确形容词词尾。"
+        ]
+    },
+    {
+        type: "情境辨析",
+        context: "天气变冷了，你准备去商店买一件暖和的大衣。",
+        sentence: "Es ist kalt. Ich kaufe einen warm___ Mantel.",
+        options: ["-en", "-er", "-e", "-em"],
+        correct: 0,
+        completed: "Es ist kalt. Ich kaufe einen warmen Mantel.",
+        translation: "天气很冷。我买一件暖和的大衣。",
+        reason:
+            "Mantel 是阳性名词（der Mantel）。" +
+            "动词 kaufen 在本句中支配第四格宾语（Akkusativ）。" +
+            "阳性第四格的不定冠词为 einen，" +
+            "其后的形容词使用 -en。因此应填写 warmen。",
+        rule:
+            "阳性名词 + 第四格 + 不定冠词：einen + Adjektiv-en + Nomen",
+        explanations: [
+            "-en 是阳性第四格不定冠词后的正确形容词词尾。",
+            "-er 用于阳性第一格的不定冠词结构，如 ein warmer Mantel，本句使用第四格。",
+            "-e 可用于阴性第一格或第四格的不定冠词结构，但 Mantel 是阳性名词。",
+            "-em 是无冠词情况下阳性或中性第三格的词尾，不适用于 einen 后的形容词。"
+        ]
+    },
+    {
+        type: "情境辨析",
+        context: "你正在厨房准备晚饭，用冷水清洗蔬菜。",
+        sentence: "Ich wasche das Gemüse mit kalt___ Wasser.",
+        options: ["-es", "-en", "-em", "-er"],
+        correct: 2,
+        completed: "Ich wasche das Gemüse mit kaltem Wasser.",
+        translation: "我用冷水清洗蔬菜。",
+        reason:
+            "Wasser 是中性名词（das Wasser）。" +
+            "介词 mit 固定支配第三格（Dativ）。" +
+            "由于 Wasser 前没有冠词，形容词采用强变化，" +
+            "中性第三格的词尾为 -em，因此填写 kaltem。",
+        rule:
+            "中性名词 + 第三格 + 无冠词：Adjektiv-em + Nomen",
+        explanations: [
+            "-es 用于无冠词情况下中性第一格或第四格，但 mit 支配第三格。",
+            "-en 可用于有定冠词或不定冠词的第三格结构，如 mit dem kalten Wasser，但本句没有冠词。",
+            "-em 是无冠词情况下中性第三格的正确形容词词尾。",
+            "-er 可用于无冠词情况下阴性第三格，但 Wasser 是中性名词。"
+        ]
+    },
+    {
+        type: "知识迁移",
+        context: "学校即将举办庆祝活动，你和同学负责购买装饰用品。",
+        sentence: "Für das Schulfest kaufen wir bunt___ Luftballons.",
+        options: ["-er", "-e", "-en", "-es"],
+        correct: 1,
+        completed: "Für das Schulfest kaufen wir bunte Luftballons.",
+        translation: "为了学校庆祝活动，我们购买彩色的气球。",
+        reason:
+            "Luftballons 是 Luftballon（der Luftballon）的复数形式。" +
+            "Bunte Luftballons 是动词 kaufen 的第四格宾语。" +
+            "名词前没有冠词，因此形容词采用强变化。" +
+            "无冠词情况下复数第四格的形容词词尾为 -e。" +
+            "句首 für 支配的是 das Schulfest，" +
+            "而 Luftballons 的格由 kaufen 的宾语结构决定。",
+        rule:
+            "复数名词 + 第四格 + 无冠词：Adjektiv-e + Nomen（Plural）",
+        explanations: [
+            "-er 可用于无冠词情况下的复数第二格，但本句使用第四格。",
+            "-e 是无冠词情况下复数第四格的正确形容词词尾。",
+            "-en 可用于有定冠词的复数第四格，如 die bunten Luftballons，但本句没有冠词。",
+            "-es 用于无冠词情况下中性单数第一格或第四格，不适用于复数名词。"
+        ]
+    }
+];
+
+const letters = ["A", "B", "C", "D"];
+
+const allQuestionIds = questions.map((_, id) => id);
+
+let round = [...allQuestionIds];
+let answers = new Map();
+let submitted = false;
+let wrongOnlyMode = false;
+let missingWarningActive = false;
+
+const quizForm = document.getElementById("quizForm");
+const questionList = document.getElementById("questionList");
+const roundLabel = document.getElementById("roundLabel");
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+const errorMessage = document.getElementById("errorMessage");
+
+const resultPanel = document.getElementById("resultPanel");
+const resultHeading = document.getElementById("resultHeading");
+const scoreText = document.getElementById("scoreText");
+const scoreDetail = document.getElementById("scoreDetail");
+const resultMessage = document.getElementById("resultMessage");
+
+const submitActions = document.getElementById("submitActions");
+const resultActions = document.getElementById("resultActions");
+const retryWrongButton = document.getElementById("retryWrongButton");
+const restartButton = document.getElementById("restartButton");
+
+
+/* 创建DOM元素，避免将动态内容直接作为HTML插入。 */
+
+function createElement(tag, className = "", content = "") {
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (content) {
+        element.textContent = content;
+    }
+
+    return element;
+}
+
+
+/* 仅统计当前练习轮次中的题目。 */
+
+function grade() {
+    const missing = round.filter(id => !answers.has(id));
+
+    const wrong = round.filter(id =>
+        answers.has(id) &&
+        answers.get(id) !== questions[id].correct
+    );
+
+    return {
+        missing,
+        wrong,
+        score: round.length - missing.length - wrong.length
+    };
+}
+
+
+/* 更新答题进度。 */
+
+function updateProgress() {
+    const answeredCount = round.filter(id =>
+        answers.has(id)
+    ).length;
+
+    progressBar.max = round.length;
+    progressBar.value = answeredCount;
+
+    progressText.textContent = submitted
+        ? `已交卷 · ${answeredCount} / ${round.length} 题`
+        : `已答 ${answeredCount} / ${round.length} 题`;
+
+    roundLabel.textContent = wrongOnlyMode
+        ? "错题专项重练"
+        : "完整练习";
+}
+
+
+/* 创建交卷后的逐题解析。 */
+
+function createExplanation(question, selected) {
+    const isCorrect = selected === question.correct;
+
+    const explanation = createElement(
+        "div",
+        "explanation"
+    );
+
+    const heading = createElement(
+        "h3",
+        isCorrect ? "correct-text" : "wrong-text",
+        isCorrect ? "回答正确 · 1 分" : "回答错误 · 0 分"
+    );
+
+    explanation.appendChild(heading);
+
+    explanation.appendChild(createElement(
+        "p",
+        "",
+        `你的答案：${letters[selected]}. ${question.options[selected]}`
+    ));
+
+    explanation.appendChild(createElement(
+        "p",
+        "correct-text",
+        `正确答案：${letters[question.correct]}. ${
+            question.options[question.correct]
+        }`
+    ));
+
+    const completedSentence = createElement(
+        "p",
+        "answer-sentence",
+        question.completed
+    );
+
+    completedSentence.lang = "de";
+    explanation.appendChild(completedSentence);
+
+    explanation.appendChild(createElement(
+        "p",
+        "small",
+        `句意：${question.translation}`
+    ));
+
+    explanation.appendChild(createElement(
+        "h3",
+        "",
+        "正确依据"
+    ));
+
+    explanation.appendChild(createElement(
+        "p",
+        "",
+        question.reason
+    ));
+
+    explanation.appendChild(createElement(
+        "h3",
+        "",
+        "语法规律"
+    ));
+
+    explanation.appendChild(createElement(
+        "p",
+        "",
+        question.rule
+    ));
+
+    explanation.appendChild(createElement(
+        "h3",
+        "",
+        "各选项辨析"
+    ));
+
+    const explanationList = createElement("ol");
+    explanationList.type = "A";
+
+    question.explanations.forEach((reason, index) => {
+        const item = createElement("li");
+
+        const optionName = createElement(
+            "strong",
+            index === question.correct ? "correct-text" : "",
+            `${question.options[index]}：`
+        );
+
+        item.appendChild(optionName);
+        item.appendChild(document.createTextNode(reason));
+        explanationList.appendChild(item);
+    });
+
+    explanation.appendChild(explanationList);
+
+    return explanation;
+}
+
+
+/* 生成一道单选题。 */
+
+function createQuestion(id, position) {
+    const question = questions[id];
+    const selected = answers.get(id);
+
+    const fieldset = createElement(
+        "fieldset",
+        "question"
+    );
+
+    fieldset.id = `question-${id}`;
+    fieldset.tabIndex = -1;
+
+    const originalNumber = wrongOnlyMode
+        ? `（原第 ${id + 1} 题）`
+        : "";
+
+    const legend = createElement(
+        "legend",
+        "",
+        `第 ${position + 1} 题 ${originalNumber}`
+    );
+
+    fieldset.appendChild(legend);
+
+    fieldset.appendChild(createElement(
+        "span",
+        "question-type",
+        question.type
+    ));
+
+    const context = createElement(
+        "p",
+        "context",
+        question.context
+    );
+
+    context.id = `context-${id}`;
+    fieldset.appendChild(context);
+
+    const sentence = createElement(
+        "p",
+        "sentence",
+        question.sentence
+    );
+
+    sentence.lang = "de";
+    sentence.id = `sentence-${id}`;
+
+    fieldset.appendChild(sentence);
+
+    fieldset.setAttribute(
+        "aria-describedby",
+        `context-${id} sentence-${id}`
+    );
+
+    const optionsContainer = createElement(
+        "div",
+        "options"
+    );
+
+    question.options.forEach((option, optionIndex) => {
+        const label = createElement("label", "option");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `answer-${id}`;
+        radio.value = String(optionIndex);
+        radio.id = `answer-${id}-${optionIndex}`;
+        radio.checked = selected === optionIndex;
+        radio.disabled = submitted;
+
+        label.htmlFor = radio.id;
+
+        label.appendChild(radio);
+
+        label.appendChild(createElement(
+            "span",
+            "option-letter",
+            `${letters[optionIndex]}.`
+        ));
+
+        const optionValue = createElement(
+            "span",
+            "option-value",
+            option
+        );
+
+        optionValue.lang = "de";
+        label.appendChild(optionValue);
+
+        if (selected === optionIndex) {
+            label.classList.add("selected");
+        }
+
+        if (!submitted) {
+            radio.addEventListener("change", () => {
+                if (!radio.checked) {
+                    return;
+                }
+
+                answers.set(id, optionIndex);
+
+                optionsContainer
+                    .querySelectorAll(".option")
+                    .forEach(element => {
+                        element.classList.remove("selected");
+                    });
+
+                label.classList.add("selected");
+
+                updateProgress();
+
+                if (missingWarningActive) {
+                    updateMissingWarning(false);
+                }
+            });
+        }
+
+        if (submitted) {
+            label.classList.add("locked");
+
+            let status = "";
+
+            if (optionIndex === question.correct) {
+                label.classList.add("correct");
+
+                status = selected === optionIndex
+                    ? "你的选择 · 正确"
+                    : "正确答案";
+            } else if (selected === optionIndex) {
+                label.classList.add("incorrect");
+                status = "你的选择 · 错误";
+            }
+
+            if (status) {
+                label.appendChild(createElement(
+                    "span",
+                    "option-status",
+                    status
+                ));
+            }
+        }
+
+        optionsContainer.appendChild(label);
+    });
+
+    fieldset.appendChild(optionsContainer);
+
+    const missingNote = createElement(
+        "p",
+        "missing-note",
+        "本题尚未作答，请选择一个答案。"
+    );
+
+    missingNote.id = `missing-${id}`;
+    missingNote.hidden = true;
+
+    fieldset.appendChild(missingNote);
+
+    if (submitted) {
+        fieldset.appendChild(
+            createExplanation(question, selected)
+        );
+    }
+
+    return fieldset;
+}
+
+
+/* 渲染当前轮次，不保留上一轮的题目状态及解析。 */
+
+function renderQuestions() {
+    questionList.replaceChildren();
+
+    round.forEach((id, position) => {
+        questionList.appendChild(
+            createQuestion(id, position)
+        );
+    });
+
+    updateProgress();
+
+    submitActions.hidden = submitted;
+    resultActions.hidden = !submitted;
+}
+
+
+/* 清除漏答提示及题目高亮。 */
+
+function clearMissingWarnings() {
+    missingWarningActive = false;
+
+    errorMessage.hidden = true;
+    errorMessage.textContent = "";
+
+    round.forEach(id => {
+        const fieldset = document.getElementById(
+            `question-${id}`
+        );
+
+        const note = document.getElementById(
+            `missing-${id}`
+        );
+
+        if (fieldset) {
+            fieldset.classList.remove("unanswered");
+            fieldset.removeAttribute("aria-invalid");
+
+            fieldset.setAttribute(
+                "aria-describedby",
+                `context-${id} sentence-${id}`
+            );
+        }
+
+        if (note) {
+            note.hidden = true;
+        }
+    });
+}
+
+
+/* 显示所有漏答题号，并定位至第一道漏答题。 */
+
+function updateMissingWarning(shouldScroll) {
+    const { missing } = grade();
+
+    clearMissingWarnings();
+
+    if (missing.length === 0) {
+        return;
+    }
+
+    missingWarningActive = true;
+
+    const missingNumbers = missing.map(id =>
+        round.indexOf(id) + 1
+    );
+
+    errorMessage.textContent =
+        `你还有 ${missing.length} 道题未作答：第 ${
+            missingNumbers.join("、")
+        } 题。请完成后再提交。`;
+
+    errorMessage.hidden = false;
+
+    missing.forEach(id => {
+        const fieldset = document.getElementById(
+            `question-${id}`
+        );
+
+        const note = document.getElementById(
+            `missing-${id}`
+        );
+
+        fieldset.classList.add("unanswered");
+        fieldset.setAttribute("aria-invalid", "true");
+
+        fieldset.setAttribute(
+            "aria-describedby",
+            `context-${id} sentence-${id} missing-${id}`
+        );
+
+        note.hidden = false;
+    });
+
+    if (shouldScroll) {
+        const firstMissing = document.getElementById(
+            `question-${missing[0]}`
+        );
+
+        firstMissing.focus({ preventScroll: true });
+
+        firstMissing.scrollIntoView({
+            block: "start",
+            behavior: "auto"
+        });
+    }
+}
+
+
+/* 显示当前轮次成绩，不累计以前的得分。 */
+
+function showResult() {
+    const { score, wrong } = grade();
+    const total = round.length;
+
+    scoreText.textContent = `${score} / ${total}`;
+
+    scoreDetail.textContent =
+        `本轮共 ${total} 题，每题 1 分。` +
+        `答对 ${score} 题，答错 ${wrong.length} 题。`;
+
+    if (score === total) {
+        resultMessage.textContent =
+            "Sehr gut! 本轮全部答对。" +
+            "你已经能够正确运用本轮所练习的形容词词尾规则。";
+    } else if (score === 0) {
+        resultMessage.textContent =
+            "继续加油！建议先阅读每道题的解析，" +
+            "复习名词的性、数、格和冠词类型，再进行错题重练。";
+    } else {
+        resultMessage.textContent =
+            "Gut gemacht! 请结合逐题解析找出错误原因，" +
+            "然后使用“只练错题”巩固相关知识。";
+    }
+
+    resultPanel.hidden = false;
+
+    retryWrongButton.hidden = wrong.length === 0;
+
+    retryWrongButton.textContent =
+        `只练错题（${wrong.length} 题）`;
+
+    resultActions.hidden = false;
+
+    resultHeading.focus({
+        preventScroll: true
+    });
+
+    resultPanel.scrollIntoView({
+        block: "center",
+        behavior: "auto"
+    });
+}
+
+
+/* 提交答案：漏答时禁止交卷，全部作答后才显示答案。 */
+
+quizForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (submitted) {
+        return;
+    }
+
+    const result = grade();
+
+    if (result.missing.length > 0) {
+        updateMissingWarning(true);
+        return;
+    }
+
+    clearMissingWarnings();
+
+    submitted = true;
+
+    renderQuestions();
+    showResult();
+});
+
+
+/* 开始新一轮练习，清除全部旧答案及旧解析。 */
+
+function startRound(ids, isWrongOnly = false) {
+    round = [...ids];
+    answers = new Map();
+    submitted = false;
+    wrongOnlyMode = isWrongOnly;
+    missingWarningActive = false;
+
+    errorMessage.textContent = "";
+    errorMessage.hidden = true;
+
+    resultPanel.hidden = true;
+    scoreText.textContent = "";
+    scoreDetail.textContent = "";
+    resultMessage.textContent = "";
+
+    resultActions.hidden = true;
+    retryWrongButton.hidden = true;
+    retryWrongButton.textContent = "只练错题";
+
+    renderQuestions();
+
+    const firstQuestion = document.getElementById(
+        `question-${round[0]}`
+    );
+
+    if (firstQuestion) {
+        firstQuestion.focus({
+            preventScroll: true
+        });
+
+        firstQuestion.scrollIntoView({
+            block: "start",
+            behavior: "auto"
+        });
+    }
+}
+
+
+/* 只重练本轮答错的题目。 */
+
+retryWrongButton.addEventListener("click", () => {
+    if (!submitted) {
+        return;
+    }
+
+    const { wrong } = grade();
+
+    if (wrong.length === 0) {
+        return;
+    }
+
+    startRound(wrong, true);
+});
+
+
+/* 恢复全部五道题，并清除所有旧状态。 */
+
+restartButton.addEventListener("click", () => {
+    startRound(allQuestionIds, false);
+});
+
+
+/*
+ * 内置自检：
+ * 1. 检查题目数量、答案索引与完整句子是否一致。
+ * 2. 检查漏答情况。
+ * 3. 检查全对情况。
+ * 4. 检查答错后重练及本轮计分。
+ * 5. 检查全部重做后的状态。
+ *
+ * 自检不修改学习者的实际答题状态，
+ * 不依赖网络，也不收集任何信息。
+ */
+
+function runSelfTests() {
+    function assert(condition, message) {
+        if (!condition) {
+            throw new Error(`练习自检失败：${message}`);
+        }
+    }
+
+    const expectedAnswerIndices = [1, 3, 0, 2, 1];
+    const expectedEndings = ["-er", "-es", "-en", "-em", "-e"];
+
+    assert(
+        questions.length === 5,
+        "题目数量应为5"
+    );
+
+    questions.forEach((question, index) => {
+        assert(
+            question.options.length === 4,
+            `第${index + 1}题应有4个选项`
+        );
+
+        assert(
+            new Set(question.options).size === 4,
+            `第${index + 1}题存在重复选项`
+        );
+
+        assert(
+            question.correct === expectedAnswerIndices[index],
+            `第${index + 1}题答案索引不一致`
+        );
+
+        assert(
+            question.options[question.correct] === expectedEndings[index],
+            `第${index + 1}题词尾与标准答案不一致`
+        );
+
+        assert(
+            question.explanations.length === 4,
+            `第${index + 1}题缺少选项解析`
+        );
+
+        const reconstructed = question.sentence.replace(
+            "___",
+            question.options[question.correct].slice(1)
+        );
+
+        assert(
+            reconstructed === question.completed,
+            `第${index + 1}题完整句子与标准答案不一致`
+        );
+    });
+
+    const savedState = {
+        round: [...round],
+        answers: new Map(answers),
+        submitted,
+        wrongOnlyMode,
+        missingWarningActive
+    };
+
+    try {
+        // 情况一：漏答。
+
+        round = [...allQuestionIds];
+        answers = new Map();
+        submitted = false;
+
+        answers.set(0, questions[0].correct);
+
+        let result = grade();
+
+        assert(
+            result.missing.length === 4,
+            "漏答数量统计错误"
+        );
+
+        assert(
+            result.missing[0] === 1,
+            "第一道漏答题定位错误"
+        );
+
+        // 情况二：全部答对。
+
+        answers = new Map(
+            round.map(id => [id, questions[id].correct])
+        );
+
+        result = grade();
+
+        assert(
+            result.score === 5 &&
+            result.missing.length === 0 &&
+            result.wrong.length === 0,
+            "全对情况计分错误"
+        );
+
+        // 情况三：答错后进行错题重练。
+
+        answers.set(1, 0);
+        answers.set(4, 0);
+
+        result = grade();
+
+        assert(
+            result.score === 3 &&
+            result.wrong.length === 2 &&
+            result.wrong[0] === 1 &&
+            result.wrong[1] === 4,
+            "错题筛选错误"
+        );
+
+        round = [...result.wrong];
+        answers = new Map();
+        submitted = false;
+        wrongOnlyMode = true;
+
+        assert(
+            round.length === 2 &&
+            answers.size === 0,
+            "错题重练未清除旧答案"
+        );
+
+        answers.set(1, questions[1].correct);
+        answers.set(4, questions[4].correct);
+
+        result = grade();
+
+        assert(
+            result.score === 2 &&
+            round.length === 2 &&
+            result.wrong.length === 0,
+            "错题重练应按本轮2题独立计分"
+        );
+
+        // 情况四：全部重做。
+
+        round = [...allQuestionIds];
+        answers = new Map();
+        submitted = false;
+        wrongOnlyMode = false;
+
+        result = grade();
+
+        assert(
+            round.length === 5 &&
+            answers.size === 0 &&
+            submitted === false &&
+            wrongOnlyMode === false &&
+            result.missing.length === 5 &&
+            result.score === 0,
+            "全部重做未正确恢复初始状态"
+        );
+
+    } finally {
+        round = savedState.round;
+        answers = savedState.answers;
+        submitted = savedState.submitted;
+        wrongOnlyMode = savedState.wrongOnlyMode;
+        missingWarningActive = savedState.missingWarningActive;
+    }
+}
+
+
+/* 页面初始化。 */
+
+runSelfTests();
+renderQuestions();
+
+</script>
+</body>
+</html>
